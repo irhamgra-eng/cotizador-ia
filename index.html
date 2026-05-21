@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora · Chatbots con IA</title>
+  <meta name="description" content="Cotizador de implementación de chatbots con IA — precio único + mantenimiento mensual + extras." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#cotizacion">Saltar a la cotización</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <span class="brand">
+        <span class="brand__mark" aria-hidden="true">◐</span>
+        <span class="brand__name">Agencia · Automatización IA</span>
+      </span>
+      <time class="site-header__date" id="hoy" datetime=""></time>
+    </div>
+    <hr class="rule" />
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track" id="ticker-track"></div>
+  </div>
+
+  <main class="grid" id="app">
+    <section class="panel panel--form" aria-label="Configuración de la cotización">
+      <h1 class="display">
+        Cotiza tu <em>chatbot</em><br />
+        en tiempo real.
+      </h1>
+      <p class="lede">
+        Calcula al instante el costo de implementación y el mantenimiento mensual.
+        Todos los precios en USD, IVA del 16% incluido al final.
+      </p>
+
+      <form id="form" autocomplete="off" novalidate>
+        <fieldset class="field-group" data-step="01">
+          <legend><span class="step">01</span> Cliente</legend>
+          <div class="field">
+            <label for="cliente">Nombre del contacto</label>
+            <input type="text" id="cliente" name="cliente" placeholder="Ej. María González" />
+          </div>
+          <div class="field">
+            <label for="empresa">Empresa</label>
+            <input type="text" id="empresa" name="empresa" placeholder="Ej. Acme Retail S.A." />
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group" data-step="02">
+          <legend><span class="step">02</span> Volumen mensual de conversaciones</legend>
+          <div class="segmented" role="radiogroup" aria-label="Volumen mensual de conversaciones" id="volumen"></div>
+          <p class="hint" id="volumen-hint">Selecciona el rango que mejor describa el tráfico esperado.</p>
+        </fieldset>
+
+        <fieldset class="field-group" data-step="03">
+          <legend><span class="step">03</span> Extras</legend>
+          <div class="extras" id="extras"></div>
+          <div class="extras__meta">
+            <span class="counter" id="extras-counter">0 / 5 seleccionados</span>
+            <span class="hint">Con 3+ extras se aplica 10% de descuento a los pagos únicos.</span>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <aside class="panel panel--quote" id="cotizacion" aria-label="Cotización en vivo" aria-live="polite">
+      <div class="quote-head">
+        <span class="quote-head__label">Cotización</span>
+        <span class="quote-head__id" id="quote-id">#—</span>
+      </div>
+
+      <div class="quote-meta">
+        <div><span class="meta-label">Para</span><span class="meta-value" id="meta-cliente">—</span></div>
+        <div><span class="meta-label">Empresa</span><span class="meta-value" id="meta-empresa">—</span></div>
+        <div><span class="meta-label">Fecha</span><span class="meta-value" id="meta-fecha">—</span></div>
+        <div><span class="meta-label">Volumen</span><span class="meta-value" id="meta-volumen">—</span></div>
+      </div>
+
+      <div class="stamp" id="descuento-stamp" aria-hidden="true">
+        <span>Descuento</span>
+        <strong>−10%</strong>
+        <span>en extras</span>
+      </div>
+
+      <table class="desglose" id="desglose">
+        <thead>
+          <tr>
+            <th scope="col">Concepto</th>
+            <th scope="col" class="num">Costo</th>
+            <th scope="col">Tipo</th>
+          </tr>
+        </thead>
+        <tbody id="desglose-body"></tbody>
+      </table>
+
+      <div class="totals">
+        <section class="totals__col totals__col--impl">
+          <h2>Implementación <span class="tag">pago único</span></h2>
+          <dl>
+            <div><dt>Precio base</dt><dd class="num" id="t-base">—</dd></div>
+            <div><dt>Subtotal extras</dt><dd class="num" id="t-extras-bruto">—</dd></div>
+            <div class="row-descuento" id="row-descuento" hidden><dt>Descuento (10%)</dt><dd class="num" id="t-descuento">—</dd></div>
+            <div><dt>Subtotal</dt><dd class="num" id="t-subtotal-impl">—</dd></div>
+            <div><dt>IVA (16%)</dt><dd class="num" id="t-iva-impl">—</dd></div>
+            <div class="row-total"><dt>Total</dt><dd class="num num--big" id="t-total-impl">—</dd></div>
+          </dl>
+          <div class="payments">
+            <div><span>Anticipo 50%</span><strong class="num" id="t-anticipo">—</strong></div>
+            <div><span>Contra entrega 50%</span><strong class="num" id="t-entrega">—</strong></div>
+          </div>
+        </section>
+
+        <section class="totals__col totals__col--mant">
+          <h2>Mantenimiento <span class="tag">/ mes</span></h2>
+          <dl>
+            <div><dt>Mantenimiento base (10%)</dt><dd class="num" id="t-mant-base">—</dd></div>
+            <div class="row-247" id="row-247" hidden><dt>Soporte 24/7</dt><dd class="num">$300.00 USD</dd></div>
+            <div><dt>Subtotal</dt><dd class="num" id="t-subtotal-mant">—</dd></div>
+            <div><dt>IVA (16%)</dt><dd class="num" id="t-iva-mant">—</dd></div>
+            <div class="row-total"><dt>Total / mes</dt><dd class="num num--big" id="t-total-mant">—</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="btn-print" id="btn-print">
+          <span>Imprimir / Guardar PDF</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="legal">Precios en USD. Cotización válida por 30 días.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <hr class="rule" />
+    <div class="site-footer__inner">
+      <span>© <span id="year"></span> Agencia · Automatización IA</span>
+      <span>Hecho con tipografía y aire.</span>
+    </div>
+  </footer>
+
+  <span class="cursor-tag" id="cursor-tag" aria-hidden="true"></span>
+
+  <script src="pricing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
